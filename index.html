@@ -102,7 +102,6 @@ input,textarea{font:inherit;color:inherit}
 .a-head{display:flex;align-items:center;gap:8px}
 .a-head i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc)}
 .a-name{font-size:13.5px;font-weight:700}
-.a-role{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--sub)}
 .a-top{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .a-top-k{font-size:10.5px;font-weight:600;color:var(--sub);margin-right:2px;align-self:center}
 .chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--text);white-space:nowrap}
@@ -327,7 +326,6 @@ const TITLE_PX=48;    // desktop title size (must match .hd-t)
 const HR=.34;         // hexagon radius, fraction of box width
 const LR=.455;        // axis-label radius, fraction of box width
 const KEY='love-hexagon-v1';
-const ROLES=['PC','NPC'];
 const ANG=i=>-Math.PI/2+i*Math.PI/3;
 
 /* ================= state ================= */
@@ -622,7 +620,7 @@ function bindNote(el,get,set){
 function buildAnalysis(){
   [0,1].forEach(p=>{
     $('ana'+p).innerHTML=
-      `<div class="a-head"><i></i><span class="a-name" id="an${p}"></span><span class="a-role">${ROLES[p]}</span></div>`+
+      `<div class="a-head"><i></i><span class="a-name" id="an${p}"></span></div>`+
       `<div class="a-top" id="at${p}"></div>`+
       `<div class="note" id="note${p}" contenteditable="true" spellcheck="false" data-ph="분석 — 수치의 이유, 드러나는 행동, 상대에게 나타나는 방식"></div>`;
     bindNote($('note'+p),()=>state.ana[p],v=>{state.ana[p]=v});
